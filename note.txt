@@ -1,0 +1,9 @@
+POST Tokens ล็อกอิน
+POST Activities แนบ token มาด้วย
+GET Activities แนบ token มาด้วย
+GET Activities/{id} แนบ token มาด้วย
+PUT Activities/{id} แนบ token มาด้วย
+DELETE Activities/{id} แนบ token มาด้วย
+
+POST Users สมัครสมาชิd
+GET Users แนบ token มาด้วย 

@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  mariadb:
+    image: mariadb:10.6
+    container_name: todo-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 00000000
+      MYSQL_DATABASE: ToDo
+      MYSQL_USER: todo
+      MYSQL_PASSWORD: 12345678
+    ports:
+      - "3006:3306"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:

@@ -1,0 +1,163 @@
+openapi: 3.0.1
+info:
+  title: ToDo
+  version: '1.0'
+paths:
+  /Activities:
+    post:
+      tags:
+        - Activities
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+      responses:
+        '200':
+          description: Success
+    get:
+      tags:
+        - Activities
+      responses:
+        '200':
+          description: Success
+  '/Activities/{id}':
+    get:
+      tags:
+        - Activities
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Success
+    put:
+      tags:
+        - Activities
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/Activity'
+      responses:
+        '200':
+          description: Success
+    delete:
+      tags:
+        - Activities
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: Success
+  /Tokens:
+    post:
+      tags:
+        - Tokens
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      responses:
+        '200':
+          description: Success
+  /Users:
+    post:
+      tags:
+        - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/Register'
+      responses:
+        '200':
+          description: Success
+    get:
+      tags:
+        - Users
+      responses:
+        '200':
+          description: Success
+components:
+  schemas:
+    Activity:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        when:
+          type: string
+          format: date-time
+      additionalProperties: false
+    Login:
+      type: object
+      properties:
+        nationalId:
+          type: string
+          nullable: true
+        password:
+          type: string
+          nullable: true
+      additionalProperties: false
+    Register:
+      type: object
+      properties:
+        nationalId:
+          type: string
+          nullable: true
+        password:
+          type: string
+          nullable: true
+        title:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+      additionalProperties: false

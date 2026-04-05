@@ -1,0 +1,63 @@
+.bm-burger-button {
+  position: fixed;
+  width: 28px;
+  height: 22px;
+  left: 20px;
+  top: 20px;
+}
+
+.bm-burger-bars {
+  background: #333;
+}
+
+.bm-menu {
+  background: #1e1e2f;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.menu-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-bottom {
+  margin-top: auto;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.icon {
+  font-size: 20px !important;
+}
+
+.menu-item:hover {
+  background: #2a2a40;
+  color: #fff;
+}
+
+.menu-item.active {
+  color: #e8692e;
+}
+
+.logout {
+  cursor: pointer;
+  color: #ff6b6b;
+}
+
+.logout:hover {
+  background: #3a1f1f;
+  color: #ff4d4d;
+}
